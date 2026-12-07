@@ -12,7 +12,7 @@ const artifacts = join(process.env.TMPDIR || process.env.RUNNER_TEMP || 'test-re
 await mkdir(artifacts, { recursive: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.goto(site.origin);
+  await page.goto(`${site.origin}/old/`);
   const selector = page.getByRole('combobox', { name: 'Input', exact: true });
   await expect(selector).toBeEnabled({ timeout: 120000 });
   await page.locator('.nd-app-bar:visible').first().getByRole('button', { name: 'About', exact: true }).click();
@@ -86,7 +86,7 @@ try {
       worker.terminate();
       URL.revokeObjectURL(url);
     }
-  }, { origin: site.origin, version: manifest.version });
+  }, { origin: `${site.origin}/old`, version: manifest.version });
   assert.deepEqual(result, { length: 4096, finite: true, nonzero: true });
   console.log('PASS QSMbly: pinned xQSM weights, lazy DL bundle, Rayon workers and real inference');
 } finally {

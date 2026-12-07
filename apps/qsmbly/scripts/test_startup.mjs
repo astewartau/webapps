@@ -18,7 +18,7 @@ try {
     await catalogResponse;
     await route.fulfill({ status: 503, body: 'Catalog unavailable' });
   });
-  await page.goto(site.origin);
+  await page.goto(`${site.origin}/old/`);
   await expect.poll(() => catalogRequested, { timeout: 30000 }).toBe(true);
   await expect(page.locator('#unifiedFiles')).toBeEnabled();
   await page.locator('#unifiedFiles').setInputFiles(dicomSeries({ extension: '.IMA' }));

@@ -352,11 +352,16 @@ apps:
 
   qsmbly:
     builders: QSMbly and its QSM.rs core were created by Ashley Stewart.
+    about:
+      - QSMbly is QSMxT in your browser. QSMxT's command line, TUI and pipelines are compiled to WebAssembly and run on files kept in this browser, with a file explorer, NiiVue viewers and the run and results views. It makes QSM, R2* and SWI maps from multi-echo gradient-echo MRI, from DICOM or BIDS.
+      - The previous QSMbly workspace remains available at old/.
+    privacy: Your images stay in this browser. QSMbly downloads the example data and deep-learning model weights from Hugging Face only when you ask for them, and none of those requests contains data from your files.
     packages:
       - { name: QSMbly (upstream), url: https://github.com/astewartau/qsmbly, role: upstream browser application by Ashley Stewart }
-      - { name: QSM.rs (Rust → WebAssembly), url: https://github.com/astewartau/QSM.rs, role: all QSM algorithms }
-      - { name: QSMxT, url: https://github.com/QSMxT/QSMxT, role: pipeline execution, configuration and command generation }
+      - { name: QSMxT (WebAssembly), url: https://github.com/QSMxT/QSMxT, role: "the qsmxt command line, TUI and pipelines, compiled to WebAssembly, and its browser page" }
+      - { name: QSM.rs, url: https://github.com/astewartau/QSM.rs, role: all QSM algorithms }
       - { name: NiiVue, url: https://github.com/niivue/niivue, role: image viewer }
+      - { name: xterm.js, url: https://github.com/xtermjs/xterm.js, role: terminal }
       - { name: dcm2niix (WebAssembly), url: https://github.com/rordenlab/dcm2niix, role: DICOM to NIfTI conversion }
       - { name: dicompare, url: https://github.com/astewartau/dicompare, role: acquisition protocol validation report }
     citations:

@@ -18,7 +18,7 @@ for (const app of registry.apps) {
 }
 
 test('upstream apps that dropped their citation dialog snapshot it', () => {
-  assert.deepEqual(snapshotApps.map(({ app }) => app.id).sort(), ['qsmbly', 'seedseg']);
+  assert.deepEqual(snapshotApps.map(({ app }) => app.id).sort(), ['seedseg']);
 });
 
 for (const { app, output } of snapshotApps) {

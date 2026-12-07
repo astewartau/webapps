@@ -9,15 +9,26 @@ A complete **Quantitative Susceptibility Mapping (QSM)** pipeline that runs enti
 [ACCESS QSMbly HERE](https://qsmbly.neurodesk.org/)
 
 This application integrates [Ashley Stewart's upstream QSMbly](https://github.com/astewartau/qsmbly)
-at the commit pinned by `source:` in `registry/apps.yml`. The shared shell, example
-catalog, worker channels and release tooling belong to this repository.
+at the commit pinned by `source:` in `registry/apps.yml`.
 
-The weekly `upstream sync` workflow merges new upstream commits into a pull request.
-[upstream.json](upstream.json) lists the upstream files this app does not import and
-the adaptations to keep when resolving conflicts. To run it locally, use
-`node scripts/sync-upstream.mjs --app qsmbly`.
+## What is served
 
-## Scientific integration
+- `/qsmbly/`: QSMbly as upstream serves it at `app/`: [QSMxT](https://github.com/QSMxT/QSMxT)'s
+  browser page, running QSMxT itself compiled to WebAssembly (its command line, TUI and pipelines on
+  files kept in the browser). `scripts/assemble-qsmxt-app.mjs` takes the page and the gzipped module
+  from the QSMxT release named in `app/qsmxt-rev` (`qsmxt-<tag>-web-dist.tar.gz`,
+  `qsmxt-<tag>-wasm32-wasip1-threads.wasm.gz`), checked against the digests in `qsmxt-web.json`, so
+  no Rust is built for it. The shared shell's bar replaces the page's own header branding; About,
+  Cite and Privacy come from `registry/app-information.yml`.
+- `/qsmbly/old/`: the previous workspace app, built from this directory's `index.html`, `js/` and
+  `rust-wasm/` as before. Upstream no longer develops it, so its sources are not synced.
+
+The weekly `upstream sync` workflow brings only `app/qsmxt-rev` ([upstream.json](upstream.json)).
+When it moves, run `pnpm --filter qsmbly pin-qsmxt` to pin that release's browser build.
+
+## The previous workspace (old/)
+
+### Scientific integration
 
 The canonical Neurodesk workspace runs magnitude/phase QSM, SWI and phase-backed
 relaxometry through the pinned QSMxT engine. The separate upstream Preact preview

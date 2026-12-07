@@ -82,6 +82,7 @@ function threeWay(local, base, upstream) {
 /**
  * Applies upstream's base..target changes to appDir.
  * config.ignore: upstream paths never imported (`dir/**` or exact paths).
+ * config.only: when set, the only upstream paths imported (same patterns); the rest is ignored.
  * config.rewrite: text replaced in upstream paths and contents, for renames.
  * versionSites: { file, pattern } with file relative to appDir.
  * Returns one { path, status } entry per upstream change.
@@ -112,7 +113,7 @@ export function mergeUpstream({ upstream, base, target, appDir, config = {}, ver
     const path = rewrite(name, rules);
     const file = join(appDir, path);
     const local = existsSync(file) ? readFileSync(file) : null;
-    if (ignored(name, patterns)) {
+    if (ignored(name, patterns) || (config.only && !ignored(name, config.only))) {
       report.push({ path, status: 'ignored' });
       continue;
     }

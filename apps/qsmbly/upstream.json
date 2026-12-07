@@ -1,75 +1,13 @@
 {
   "repository": "https://github.com/astewartau/qsmbly",
-  "previousCommit": "0b6e3d3cf4c71a0d45d126f60fb2bf949bed35d3",
-  "commit": "dab1846f41d69af9111ffa91d21457a1cf40f4d7",
-  "qsmCore": "046e2e3bd21b1f35ce2760c115145c52956645a2",
-  "integration": [
-    "Keep the monorepo shell, design system, shared dialogs and real-brain example manifest.",
-    "Adapt PipelineExecutor to QsmPipelineController and the shared WorkerSession protocol.",
-    "Fetch model weights through the shared downloader with upstream hashes and a pinned Hugging Face revision.",
-    "Build both WASM bundles with the repository's pinned nightly toolchain and shared cross-origin isolation support.",
-    "Keep monorepo date-based release versions and deployment workflows.",
-    "Load Inter from css/inter.css, which pins the Google Fonts v20 files, not from the mutable fonts.googleapis.com stylesheet.",
-    "Keep Cite owned by the shared shell. Move new upstream citations from index.html#citationsModal into registry/app-information.yml and test/app-information.test.mjs; do not restore the local Cite button, modal or handlers. The sync refreshes upstream-citations.json from its target commit and contract tests require every recorded DOI in the registry.",
-    "Keep the phase filename separator character class without the redundant dot escape; this preserves upstream matching behavior under the monorepo correctness gate.",
-    "When the pinned qsmxt-engine or its transitive qsm-core changes, rerecord packages/qsmbly/validation/browser-reference.json from the canonical production app. Replay the exact exported command with unchanged inputs against a checksum-pinned published native release under the existing numerical tolerances before changing packages/qsmbly/qsmxt.json. Browser and native core revisions may differ only with recorded compatibility evidence; test/node.test.js ties the reference to the actual Cargo commits and measured native version. Read the command from #commandPreviewText after app.showCommandPreview().",
-    "Keep `@playwright/test` and `yaml` declared as exact devDependencies for the monorepo e2e suite; the dependency checker rejects tooling resolved through another workspace's or the root's node_modules.",
-    "Keep the monorepo idle status: #statusText starts as \"Drag and drop files\" (design system); the window-wide drop comes from the shared components.",
-    "Keep the canonical Neurodesk workspace and shared controls. The upstream next.html/Preact preview is not imported; run its engine oracle separately against the pinned source when validating scientific changes.",
-    "Load dicompare's embed, worker and schemas from https://webapps.neurodesk.org/dicompare/ (this repository's deployment of apps/dicompare/public), not dicompare.neurodesk.org, whose GitHub Pages site stopped serving in October 2026; the rewrite keeps upstream's URLs pointed there.",
-    "The run worker's describeFailure comes from js/worker/utils/EngineFailure.js, the part of upstream's ignored js/next/engine/engine-call.js it uses; the rewrite points upstream's import there. Port changes to describeFailure by hand.",
-    "rust-wasm/src/lib.rs apply_mask_section sets masking.recipe_chosen so a QSMART export keeps the browser's mask recipe (QSMxT 1f72772 swaps an unchosen general default for QSMART's BET). Upstream has no such line: by QSMxT 9994450, which upstream pins, \"Never change one setting to suit a method\" removed the field and the swap. When the pin moves past it, delete both recipe_chosen lines and the test's !recipe_chosen assertion; keep the test's command and round-trip assertions.",
-    "Preserve the build.sh DL-only wasm-opt -Oz post-pass and its required-tool check. Keep threads, bulk-memory, mutable-globals and SIMD enabled, and validate real DL inference before accepting optimizer changes. This monorepo adaptation keeps the delivered module under the unchanged 25 MiB host limit.",
-    "build.sh serves the DL module gzipped as wasm/qsm_wasm_dl_bg.wasm.gz.bin and js/modules/ModelWeights.js loadDlWasm inflates it (keeping a host-inflated body as is) before passing the bytes to the wasm-bindgen init; keep both, and the bench worker's matching load, so no served file nears the 25 MiB Cloudflare Workers limit.",
-    "prebuild invokes scripts/build-wasm.mjs around build.sh so unchanged Rust sources and toolchain skip redundant WASM rebuilds via scripts/lib/wasm-build-stamp.mjs."
-  ],
   "branch": "main",
-  "rewrite": {
-    "PipelineExecutor": "QsmPipelineController",
-    "from dicompare.neurodesk.org": "from webapps.neurodesk.org/dicompare",
-    "https://dicompare.neurodesk.org": "https://webapps.neurodesk.org/dicompare",
-    "`dicompare.neurodesk.org`": "`webapps.neurodesk.org/dicompare`",
-    "./next/engine/engine-call.js": "./worker/utils/EngineFailure.js"
-  },
-  "ignore": [
-    ".github/**",
-    ".gitignore",
-    "assets/qsmbly-app.png",
-    "CNAME",
-    "coi-serviceworker.js",
-    "css/a11y.css",
-    "css/app.css",
-    "css/landing.css",
-    "css/modern-styles.css",
-    "eslint.config.js",
-    "package-lock.json",
-    "scripts/capture-landing-shot.mjs",
-    "scripts/publish-pages.sh",
-    "serve.py",
-    "css/next.css",
-    "js/next/**",
-    "next.html",
-    "scripts/next-engine-parity.mjs",
-    "scripts/next-engine/**",
-    "scripts/next-fixtures.mjs",
-    "scripts/vendor-sync.mjs",
-    "scripts/vendored.mjs",
-    "tests/e2e/**",
-    "tsconfig.json",
-    "vendor/htm/**",
-    "vendor/preact/**",
-    "vendor/signals/**",
-    "docs/ui-redesign/g5-error-dark.png",
-    "docs/ui-redesign/g5-phone.png",
-    "docs/ui-redesign/g5-running-dark.png",
-    "docs/ui-redesign/g5-running-light.png",
-    "docs/ui-redesign/g5-stale-light.png",
-    "scripts/parity/**"
+  "only": [
+    "app/qsmxt-rev"
   ],
-  "citationSnapshot": {
-    "file": "index.html",
-    "selector": "#citationsModal",
-    "output": "upstream-citations.json"
-  },
-  "qsmxtEngine": "999445010a067d9597299f217a9a1165d4b7d62d"
+  "integration": [
+    "QSMbly is QSMxT's browser page running QSMxT compiled to WebAssembly (upstream's app/). Upstream builds app/ from the QSMxT release in app/qsmxt-rev; this copy imports only that file and takes the page and qsmxt.wasm from that release's assets, pinned with their SHA-256 in qsmxt-web.json. After a sync moves app/qsmxt-rev, run `pnpm --filter qsmbly pin-qsmxt` (test/qsmbly-qsmxt-web.test.mjs fails until the two agree).",
+    "scripts/assemble-qsmxt-app.mjs serves qsmxt.wasm gzipped (qsmxt/qsmxt.wasm.gz, about 10 MB; the raw module is about 42 MB, over the 25 MiB per-file limit) and names it with QSMxT's <meta name=\"qsmxt-wasm\">. For a QSMxT release before QSMxT/QSMxT#713 and #714 it adds qsmxt-host-shim.js, which does the same and hides the page's own branding under the shared bar; later releases do this themselves when the page is marked data-neurodesk-app.",
+    "The previous workspace QSMbly (index.html, js/, rust-wasm/ and the rest of this directory, merged from upstream up to c2a86a9) is built as before and served at old/. Upstream froze its own copy of that app at site-v0.30.0 and no longer develops it, so its sources are no longer synced; the adaptations recorded for it are in this file's history.",
+    "About, Cite and Privacy stay in registry/app-information.yml; the shared shell renders them over QSMxT's page."
+  ]
 }
