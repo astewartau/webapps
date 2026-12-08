@@ -1,11 +1,11 @@
 {
-  "tag": "v13.1.0",
+  "tag": "v13.2.0",
   "webDist": {
-    "name": "qsmxt-v13.1.0-web-dist.tar.gz",
-    "sha256": "7e0a0bc4eed44023bf41971b9f68288cb54e69075eb018757c01ddae7b8366eb"
+    "name": "qsmxt-v13.2.0-web-dist.tar.gz",
+    "sha256": "bd3b7b142a13f8068e5aea65f288b5084608bb973d3105675272704f040f4c95"
   },
   "wasm": {
-    "name": "qsmxt-v13.1.0-wasm32-wasip1-threads.wasm.gz",
-    "sha256": "29759ba2ef911f84c07fd77f87932d752be50522987fa8cb8e97d1e9549fdf95"
+    "name": "qsmxt-v13.2.0-wasm32-wasip1-threads.wasm.gz",
+    "sha256": "bf7fa150ee8a43344bdc909626715dd68ce9c2050fb8937aed78af1c89c53f35"
   }
 }
